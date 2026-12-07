@@ -1,0 +1,59 @@
+name: Sync zee Release
+
+on:
+  schedule:
+    # Automatically sync within 1 hour of any new kh813/zee release with zero PAT secrets required
+    - cron: "17 * * * *"
+  repository_dispatch:
+    types: [zee-release]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional specific release tag (e.g. v0.4.17). Leave empty for latest stable."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-zee-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Update Cask and Formula
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout homebrew-tap
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync Casks/zee.rb and Formula/zee-cli.rb
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAG: ${{ inputs.tag || github.event.client_payload.tag || '' }}
+        run: |
+          python3 scripts/update-zee.py --tag "${TARGET_TAG}"
+
+      - name: Validate Ruby syntax
+        run: |
+          ruby -c Casks/zee.rb
+          ruby -c Formula/zee-cli.rb
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet Casks/zee.rb Formula/zee-cli.rb; then
+            echo "Homebrew tap is already up to date."
+            exit 0
+          fi
+          VERSION=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/zee.rb | head -n 1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/zee.rb Formula/zee-cli.rb
+          git commit -m "chore: update zee and zee-cli to ${VERSION}"
+          git push

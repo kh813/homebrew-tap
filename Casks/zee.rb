@@ -1,6 +1,6 @@
 cask "zee" do
-  version "0.3.10"
-  sha256 "94b605fc202f07b74d1c4092b304f6b195f846cac66cb54a064161274066716f"
+  version "0.4.17"
+  sha256 "b895e5a6a705f0b1cb9cc2c10f12a9f2dec96c840d52ce7e1c66938bfac02bae"
 
   url "https://github.com/kh813/zee/releases/download/v#{version}/zee-v#{version}-macos-arm64.zip"
   name "zee"
