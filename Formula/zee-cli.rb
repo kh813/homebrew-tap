@@ -1,26 +1,26 @@
 class ZeeCli < Formula
   desc "Lightweight, modern, and lightning-fast terminal text editor built in Rust (CLI / TUI)"
   homepage "https://github.com/kh813/zee"
-  version "0.5.0"
+  version "0.5.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/kh813/zee/releases/download/v0.5.0/zee-cli-v0.5.0-macos-arm64.zip"
-      sha256 "733cd055b5aa4ba27ae453376647f452198d2a5d35e4065c1aa6d18e6eeb58f7"
+      url "https://github.com/kh813/zee/releases/download/v0.5.1/zee-cli-v0.5.1-macos-arm64.zip"
+      sha256 "910a143cdb02823d6f72be101dfde4c44c57f86e88829006557f6fe1d936a635"
     end
 
     on_intel do
-      url "https://github.com/kh813/zee/archive/refs/tags/v0.5.0.tar.gz"
-      sha256 "4b3fe8572d4188a0d444b8707ca11c2401e7453dca59b6b2bae9596a47ab3589"
+      url "https://github.com/kh813/zee/archive/refs/tags/v0.5.1.tar.gz"
+      sha256 "d7a351c8850369f620b7e3c033002ff147a15e019d17df1476462c92cb8d5a52"
       depends_on "rust" => :build
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/kh813/zee/releases/download/v0.5.0/zee-cli-v0.5.0-linux-x64.zip"
-      sha256 "c92840769c7390ecef87b6635a817d9c24dc9d67e975075cff0ec9787d386a61"
+      url "https://github.com/kh813/zee/releases/download/v0.5.1/zee-cli-v0.5.1-linux-x64.zip"
+      sha256 "474ff0545a3475975bef9bece4975463becf67d35111f4ac2471d918b496fa77"
     end
   end
 
